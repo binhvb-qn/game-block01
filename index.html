@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Thung Lũng Khối</title>
+<title>Rock Garden</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, playful, storybook calm
@@ -227,6 +227,12 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
 .nogap .res>*+*,.nogap .set>*+*,.nogap .hrow>*+*,.nogap .hcard>*+*,.nogap .lvr>*+*,.nogap .lvbn>*+*,.nogap .mr>*+*,.nogap #toast>*+*,.nogap #ban>*+*,.nogap .pst>*+*,.nogap .pcal>*+*,.nogap .btn.play>*+*,.nogap .tb.ic>*+*,.nogap #boostB>*+*,.nogap #hint>*+*,.nogap .set>span>*+*{margin-left:8px}
 .nogap .ri>*+*{margin-left:3px}.nogap .set>span>svg,.nogap .tb.ic>svg{margin-right:8px}.nogap #mapw>*+*{margin-top:8px}.nogap .wxc .ws>*+*{margin-top:4px}
 .nogap #bGo{margin-top:16px}.nogap .modes{margin-bottom:6px}.nogap .row{flex-wrap:wrap}.nogap .row>*{margin-top:6px}
+/* panel: X stays fixed in the corner, content scrolls under it */
+.pc.wrapd{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.pcs{overflow:auto;-webkit-overflow-scrolling:touch;padding:20px 22px;flex:1 1 auto;min-height:0}
+.pcs>h2:first-child{padding-right:62px;min-height:48px;display:flex;align-items:center;margin-top:-4px}
+.xbtn{top:16px!important;right:16px!important}
+.tv .pcs>h2:first-child{padding-right:76px;min-height:58px}
 /* TV: clearer focus + roomier menu */
 .tv .pf{outline:none!important;box-shadow:0 0 0 4px #fff,0 0 0 9px #2f7de1!important;transform:scale(1.05);z-index:3}.tv .pf:not(.xbtn){position:relative}
 .tv #menu .pc{width:960px;max-width:100%}.tv .mgrid .mt{min-height:132px;font-size:19px}.tv .mgrid .mt svg{width:60px;height:60px}
@@ -252,7 +258,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
 <canvas id="c"></canvas>
 <div id="water"></div><div id="flash"></div>
 <div class="cross"></div><div id="ring"></div>
-<div class="top"><span class="chip">Thung Lũng Khối</span><button class="tb ic" id="bHelp" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="tb ic advonly" id="bToy" aria-label="Hộp đồ" title="Hộp đồ"><svg viewBox="0 0 24 24"><path d="M3.5 9.5h17v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="#e8b04a"/><path d="M2.5 6.5h19v3.5h-19z" fill="#c98a3a"/><path d="M12 6.5v14" stroke="#fff" stroke-width="2"/><path d="M12 6.5c-2-4-6-3-5 0M12 6.5c2-4 6-3 5 0" stroke="#ff6b8a" stroke-width="2" fill="none"/></svg></button><button class="tb ic" id="bUndo" aria-label="Hoàn tác" title="Hoàn tác"><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11 9 15" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11h9a5 5 0 0 1 0 10h-3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="tb ic" id="bMute" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="w" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+<div class="top"><span class="chip">Rock Garden</span><button class="tb ic" id="bHelp" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="tb ic advonly" id="bToy" aria-label="Hộp đồ" title="Hộp đồ"><svg viewBox="0 0 24 24"><path d="M3.5 9.5h17v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="#e8b04a"/><path d="M2.5 6.5h19v3.5h-19z" fill="#c98a3a"/><path d="M12 6.5v14" stroke="#fff" stroke-width="2"/><path d="M12 6.5c-2-4-6-3-5 0M12 6.5c2-4 6-3 5 0" stroke="#ff6b8a" stroke-width="2" fill="none"/></svg></button><button class="tb ic" id="bUndo" aria-label="Hoàn tác" title="Hoàn tác"><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11 9 15" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11h9a5 5 0 0 1 0 10h-3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="tb ic" id="bMute" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="w" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div id="mis" class="advonly"></div>
 <div id="mapw"><canvas id="mm" aria-label="Bản đồ nhỏ, chạm để phóng to"></canvas><div class="zr"><button class="tb" id="bZin" aria-label="Phóng to">+</button><button class="tb" id="bZout" aria-label="Thu nhỏ">−</button><button class="tb" id="bWx" aria-label="Thời tiết" title="Thời tiết"></button></div><span class="chip res" id="res"></span><div class="hint">Chạm bản đồ để đóng</div></div>
 <div id="cust" role="dialog" aria-label="Tuỳ chỉnh nhân vật"><button class="xbtn" id="custX" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Nhân vật của bạn</h2><p class="drag">Kéo trên khung cảnh để xoay xem.</p><div class="body" id="custBody"></div>
@@ -308,7 +314,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
 <button class="tc act" id="bPlace" aria-label="Đặt"><svg viewBox="0 0 32 32"><path d="M15 10 L23 14 L23 23 L15 27 L7 23 L7 14Z" fill="#c79257"/><path d="M15 10 L23 14 L15 18 L7 14Z" fill="#7cc451"/><path d="M15 18 V27" stroke="#9c6a3a" stroke-width="1.2"/><circle cx="25" cy="7" r="5" fill="#5aa33a"/><path d="M25 4.5 V9.5 M22.5 7 H27.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button class="tc act" id="bJump" aria-label="Nhảy"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="3.3" fill="#3fa0d9"/><path d="M16 10 V17.5 M16 12 L10.5 7.5 M16 12 L21.5 7.5 M16 17.5 L11.5 20.5 L12.5 25 M16 17.5 L20.5 20.5 L19.5 25" stroke="#3fa0d9" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 29.5 H11 M14.5 29.5 H17.5 M21 29.5 H24.5" stroke="#9c8a6a" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <div id="start"><div class="card startc">
-<h1>Thung Lũng Khối</h1>
+<h1>Rock Garden</h1>
 <div class="modes big">
 <button class="mode" data-m="adv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="28" rx="4" fill="#c98a3a"/><path d="M10 30 Q10 14 32 14 Q54 14 54 30Z" fill="#e8b04a"/><rect x="10" y="28" width="44" height="6" fill="#a8652a"/><rect x="28" y="30" width="8" height="10" rx="2" fill="#ffd54a"/><path d="M50 8 l2 4 4 .6-3 2.8.8 4.2-3.8-2-3.8 2 .8-4.2-3-2.8 4-.6z" fill="#ffd54a"/><circle cx="14" cy="12" r="2" fill="#ffe680"/></svg><b>Phiêu lưu</b><span>Rương báu, nhiệm vụ, sticker</span></button>
 <button class="mode" data-m="classic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="34" width="22" height="22" fill="#8d6b49"/><rect x="8" y="34" width="22" height="7" fill="#6fb34a"/><rect x="34" y="40" width="22" height="16" fill="#a3a8ad"/><path d="M26 50 L46 18" stroke="#8b5a32" stroke-width="5" stroke-linecap="round"/><path d="M32 14 Q46 6 58 20" stroke="#b9c0c7" stroke-width="6" fill="none" stroke-linecap="round"/></svg><b>Cổ điển</b><span>Xây tự do như bản đầu</span></button>
@@ -5119,6 +5125,15 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   let statSaveT = 0;
   const banEl = document.getElementById("ban"), banQ = [];
   let banOn = false;
+  document.querySelectorAll(".panel>.pc").forEach((pc) => {
+    const x = pc.querySelector(":scope>.xbtn");
+    const w = document.createElement("div");
+    w.className = "pcs";
+    while (pc.firstChild) w.appendChild(pc.firstChild);
+    pc.appendChild(w);
+    if (x) pc.appendChild(x);
+    pc.classList.add("wrapd");
+  });
   const PANELS = ["gate", "rest", "nd", "padset", "toy", "book", "lvl", "wx", "help", "settings", "menu"];
   let wasPlaying = false;
   const topPanel = () => {
