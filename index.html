@@ -708,7 +708,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       parts.push(p);
     }
   }, foodSVG2 = function(k, bg) {
-    return `<svg viewBox="0 0 32 32" aria-hidden="true">${bg ? `<circle cx="16" cy="16" r="15" fill="#fff" stroke="${k === "corn" ? "#e0a020" : k === "grass" ? "#4fa83a" : "#c08a50"}" stroke-width="2"/>` : ""}${(bg ? '<g transform="translate(3.2 3.2) scale(.8)">' : "<g>") + FOODP[k].map(([d, f, st]) => `<path d="${d}" fill="${f}"${st ? ` stroke="${st}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"` : ""}/>`).join("")}</g></svg>`;
+    return `<svg viewBox="0 0 32 32" aria-hidden="true">${bg ? `<circle cx="16" cy="16" r="15" fill="#fff" stroke="${k === "corn" ? "#e0a020" : k === "grass" ? "#4fa83a" : k === "fish" ? "#e07b20" : "#c08a50"}" stroke-width="2"/>` : ""}${(bg ? '<g transform="translate(3.2 3.2) scale(.8)">' : "<g>") + FOODP[k].map(([d, f, st]) => `<path d="${d}" fill="${f}"${st ? ` stroke="${st}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"` : ""}/>`).join("")}</g></svg>`;
   }, drawFood2 = function(x, k, cx, cy, sc2) {
     x.save();
     x.translate(cx - 16 * sc2, cy - 16 * sc2);
@@ -1506,11 +1506,43 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       } else ab2(hd, 0.08, 0.16, 0.08, "#e8dcc0", sx * 0.18, 0.31, -0.06);
     }
     return { legs, head: hd };
+  }, mkCroc2 = function(g) {
+    const legs = [], c = "#5fae4e", dk = "#3f8a36", belly = "#d9e8a6";
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const l = grp2(g, sx * 0.3, 0.2, sz * 0.38);
+      ab2(l, 0.14, 0.2, 0.16, c, sx * 0.04, -0.1, 0);
+      ab2(l, 0.18, 0.05, 0.2, dk, sx * 0.06, -0.19, -0.02);
+      legs.push(l);
+    }
+    ab2(g, 0.56, 0.3, 1, c, 0, 0.32, 0);
+    ab2(g, 0.5, 0.06, 0.9, belly, 0, 0.17, 0);
+    for (let i = 0; i < 4; i++) ab2(g, 0.1, 0.06, 0.12, dk, 0, 0.5, -0.35 + i * 0.23);
+    for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) ab2(g, 0.07, 0.05, 0.1, dk, sx * 0.16, 0.48, -0.25 + i * 0.25);
+    const tail = grp2(g, 0, 0.3, 0.5);
+    ab2(tail, 0.4, 0.22, 0.4, c, 0, 0, 0.18);
+    ab2(tail, 0.28, 0.16, 0.4, c, 0, -0.02, 0.52);
+    ab2(tail, 0.16, 0.1, 0.36, c, 0, -0.04, 0.86);
+    for (let i = 0; i < 3; i++) ab2(tail, 0.06, 0.06, 0.08, dk, 0, 0.12 - i * 0.03, 0.18 + i * 0.34);
+    const hd = grp2(g, 0, 0.34, -0.5);
+    ab2(hd, 0.46, 0.26, 0.34, c, 0, 0.02, -0.14);
+    ab2(hd, 0.36, 0.12, 0.5, c, 0, 0.04, -0.54);
+    ab2(hd, 0.34, 0.08, 0.48, belly, 0, -0.08, -0.52);
+    for (const sx of [-1, 1]) {
+      ab2(hd, 0.06, 0.03, 0.03, "#2a2a2a", sx * 0.08, 0.11, -0.76);
+      ab2(hd, 0.15, 0.15, 0.15, c, sx * 0.14, 0.2, -0.1);
+      ab2(hd, 0.11, 0.11, 0.06, "#fff", sx * 0.14, 0.22, -0.18);
+      ab2(hd, 0.06, 0.07, 0.03, "#222", sx * 0.14, 0.21, -0.215);
+      ab2(hd, 0.025, 0.025, 0.01, "#fff", sx * 0.12, 0.24, -0.232);
+      for (let i = 0; i < 3; i++) ab2(hd, 0.03, 0.04, 0.03, "#fff", sx * 0.17, -0.03, -0.36 - i * 0.13);
+      ab2(hd, 0.08, 0.04, 0.02, "#ff9aa8", sx * 0.2, 0.08, -0.3);
+    }
+    ab2(hd, 0.3, 0.02, 0.02, "#2f6a2a", 0, -0.02, -0.79);
+    return { legs, head: hd, tail };
   }, addAnimal2 = function(t, x, y, z, age, hx, hz, gold, name) {
     if (animals.length >= 70) return null;
     const g = new THREE.Group();
     scene.add(g);
-    const parts2 = t === "chicken" ? mkBird2(g, false, gold) : t === "duck" ? mkBird2(g, true) : mkBovine2(g, t === "buffalo");
+    const parts2 = t === "chicken" ? mkBird2(g, false, gold) : t === "duck" ? mkBird2(g, true) : t === "croc" ? mkCroc2(g) : mkBovine2(g, t === "buffalo");
     const a = Object.assign({ t, g, x, y, z, hx: hx != null ? hx : x, hz: hz != null ? hz : z, h: Math.random() * 6.28, timer: Math.random() * 3, moving: false, ph: 0, love: 0, feedCd: 0, breedCd: 0, eggT: 0, milkT: 0, age: age != null ? age : 1, seed: Math.random() * 10, wgoal: null, swimming: false, gold: !!gold, name: name || "", trickT: 15 + Math.random() * 30, voiceT: 6 + Math.random() * 20, hop: 0 }, parts2);
     if (a.name) setTag2(a);
     animals.push(a);
@@ -1560,7 +1592,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     if (eggs.length >= 40) return;
     const T = AT[a.t];
     const gold = MODE === "adv" && a.t === "chicken" && Math.random() < 0.18;
-    const m = new THREE.Mesh(new THREE.SphereGeometry(gold ? 0.11 : 0.09, 10, 8), gold ? new THREE.MeshLambertMaterial({ color: 16766282, emissive: 6702080 }) : LC(T.eggC));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(gold ? 0.11 : a.t === "croc" ? 0.12 : 0.09, 10, 8), gold ? new THREE.MeshLambertMaterial({ color: 16766282, emissive: 6702080 }) : LC(T.eggC));
     m.scale.y = 1.3;
     m.castShadow = true;
     m.position.set(a.x + Math.sin(a.h) * 0.25, a.y + 0.1, a.z + Math.cos(a.h) * 0.25);
@@ -1675,7 +1707,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
           a.wgoal = null;
           a.timer = 2 + Math.random() * 4;
         } else {
-          const r = a.t === "buffalo" || a.t === "duck" ? 6 : 3.5, an = Math.random() * 6.28, rr = Math.random() * r;
+          const r = a.t === "buffalo" || a.t === "duck" || a.t === "croc" ? 6 : 3.5, an = Math.random() * 6.28, rr = Math.random() * r;
           a.wgoal = [a.hx + Math.cos(an) * rr, a.hz + Math.sin(an) * rr];
           a.timer = 4 + Math.random() * 4;
         }
@@ -1709,14 +1741,16 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       a.y += (WX.floodY - 0.35 + Math.sin(performance.now() / 500 + a.seed) * 0.06 - a.y) * Math.min(1, dt * 3);
     } else if (gnd) {
       a.swimming = gnd.w;
-      a.y = gnd.y > a.y ? Math.min(gnd.y, a.y + dt * 6) : Math.max(gnd.y, a.y - dt * 8);
+      const gy = gnd.y + (gnd.w && a.t === "croc" ? 0.14 : 0);
+      a.y = gy > a.y ? Math.min(gy, a.y + dt * 6) : Math.max(gy, a.y - dt * 8);
     } else if (a.y > 0 && !isSolid(get2(Math.floor(a.x), Math.floor(a.y) - 1, Math.floor(a.z))) && get2(Math.floor(a.x), Math.floor(a.y) - 1, Math.floor(a.z)) !== B.WATER) a.y -= dt * 6;
+    if (a.tail) a.tail.rotation.y = Math.sin(a.ph * 0.6 + performance.now() / (a.moving ? 260 : 700) + a.seed) * (a.moving ? 0.35 : 0.15);
     a.legs.forEach((l, i) => {
       const off = a.legs.length === 2 ? i * Math.PI : i === 0 || i === 3 ? 0 : Math.PI;
       l.rotation.x = a.moving ? Math.sin(a.ph + off) * 0.6 : l.rotation.x * 0.8;
       l.visible = !a.swimming;
     });
-    const small = a.t === "chicken" || a.t === "duck";
+    const small = a.t === "chicken" || a.t === "duck" || a.t === "croc";
     const want = a.moving ? 0 : small ? Math.pow(Math.max(0, Math.sin(t * 2.6 + a.seed)), 10) * 1.1 : Math.sin(t * 0.4 + a.seed) > 0.2 ? 0.7 : 0;
     a.head.rotation.x += (want - a.head.rotation.x) * Math.min(1, dt * (small ? 14 : 3));
     animalExtras2(a, dt, t, pd);
@@ -1848,6 +1882,9 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     [[33, 15], [37, 20]].forEach(([x, z]) => addAnimal2("cow", x + 0.5, colTop2(x, z), z + 0.5, 1, 35.5, 18));
     [[52, 19], [53, 24]].forEach(([x, z]) => addAnimal2("buffalo", x + 0.5, colTop2(x, z), z + 0.5, 1, 52.5, 22));
     [[43, 41], [47, 45], [41, 44], [22, 34], [23, 33]].forEach(([x, z]) => addAnimal2("duck", x + 0.5, colTop2(x, z), z + 0.5, 1, x + 0.5, z + 0.5));
+    spawnCrocs2();
+  }, spawnCrocs2 = function() {
+    [[45, 43], [44, 47]].forEach(([x, z]) => addAnimal2("croc", x + 0.5, colTop2(x, z), z + 0.5, 1, 45.5, 44.5));
   }, clearFarm2 = function() {
     animals.forEach((a) => scene.remove(a.g));
     animals.length = 0;
@@ -1864,6 +1901,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
         });
         Object.assign(res, d.r || {});
         ok = animals.length > 0;
+        if (ok && !animals.some((a) => a.t === "croc")) spawnCrocs2();
       }
     } catch (e) {
     }
@@ -2642,6 +2680,10 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       tone2(500 * k, 900 * k, 0.16, 0.045 * v, "square", 0.3, AU.voice);
     } else if (a.t === "duck") {
       for (let i = 0; i < 2; i++) tone2(430 * k, 300 * k, 0.13, 0.09 * v, "sawtooth", i * 0.18, AU.quack);
+    } else if (a.t === "croc") {
+      tone2(95 * k, 70 * k, 0.45, 0.11 * v, "sawtooth", 0, AU.moo, 0.05);
+      tone2(190 * k, 150 * k, 0.3, 0.04 * v, "square", 0.05, AU.moo);
+      noiseHit2(0.25, 0.05 * v, "bandpass", 900, 500, 0.4);
     } else {
       const f = (a.t === "cow" ? 150 : 112) * k, du = a.t === "cow" ? 1 : 1.3;
       tone2(f, f * 0.74, du, 0.12 * v, "sawtooth", 0, AU.moo, 0.18);
@@ -3529,11 +3571,20 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     x.lineTo(58, 72);
     x.fill();
   }, mouthOf2 = function(a) {
-    const T = AT[a.t], sc2 = 0.5 + 0.5 * a.age, f = T.l * 0.45 * sc2, small = a.t === "chicken" || a.t === "duck";
-    return new THREE.Vector3(a.x - Math.sin(a.h) * f, a.y + (small ? 0.42 : 0.95) * sc2, a.z - Math.cos(a.h) * f);
+    const T = AT[a.t], sc2 = 0.5 + 0.5 * a.age, f = T.l * 0.45 * sc2, small = a.t === "chicken" || a.t === "duck" || a.t === "croc";
+    return new THREE.Vector3(a.x - Math.sin(a.h) * f, a.y + (a.t === "croc" ? 0.3 : small ? 0.42 : 0.95) * sc2, a.z - Math.cos(a.h) * f);
   }, throwFood2 = function(a) {
     const g = new THREE.Group();
-    if (foodOf(a) === "corn") {
+    if (foodOf(a) === "fish") {
+      const bd = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.3), L(16755021));
+      g.add(bd);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.1), L(14711584));
+      tl.position.z = 0.19;
+      g.add(tl);
+      const ey = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.03, 0.03), L(2236962));
+      ey.position.set(0, 0.03, -0.1);
+      g.add(ey);
+    } else if (foodOf(a) === "corn") {
       g.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.1), L(16766282)));
       for (const sx of [-1, 1]) {
         const lf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.03), L(5220410));
@@ -3569,7 +3620,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     crumbs2(a, 6);
     sfx2("pop");
   }, crumbs2 = function(a, n) {
-    const fk = "crumb_" + foodOf(a), m = pMats[fk] || (pMats[fk] = new THREE.MeshLambertMaterial({ color: foodOf(a) === "corn" ? 16766282 : 7323466 })), p0 = mouthOf2(a);
+    const fk = "crumb_" + foodOf(a), m = pMats[fk] || (pMats[fk] = new THREE.MeshLambertMaterial({ color: foodOf(a) === "corn" ? 16766282 : foodOf(a) === "fish" ? 16755021 : 7323466 })), p0 = mouthOf2(a);
     for (let i = 0; i < (n || 2); i++) {
       const p = new THREE.Mesh(pGeo, m);
       p.scale.setScalar(0.6);
@@ -4158,7 +4209,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     sunDisk.userData.core.position.copy(sunDisk.position);
     if (WX.cur === "storm" && WX.stormF > 0.5) {
       for (const a of animals) {
-        if (a.t !== "duck" && Math.random() < dt * 0.6) {
+        if (a.t !== "duck" && a.t !== "croc" && Math.random() < dt * 0.6) {
           a.wgoal = [a.hx + (Math.random() - 0.5) * 2, a.hz + (Math.random() - 0.5) * 2];
           a.timer = 3;
         }
@@ -4385,7 +4436,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     });
     renderer.render(scene, camera);
   };
-  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, findPad = findPad2, bindOn = bindOn2, hatDir = hatDir2, vpad = vpad2, snap = snap2, padStatus = padStatus2, padTestTick = padTestTick2, calShow = calShow2, calStart = calStart2, calNext = calNext2, calTick = calTick2, openPadSet = openPadSet2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, renderWx = renderWx2, wxNextTxt = wxNextTxt2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, calcFlood = calcFlood2, floodTick = floodTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
+  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, mkCroc = mkCroc2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, spawnCrocs = spawnCrocs2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, findPad = findPad2, bindOn = bindOn2, hatDir = hatDir2, vpad = vpad2, snap = snap2, padStatus = padStatus2, padTestTick = padTestTick2, calShow = calShow2, calStart = calStart2, calNext = calNext2, calTick = calTick2, openPadSet = openPadSet2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, renderWx = renderWx2, wxNextTxt = wxNextTxt2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, calcFlood = calcFlood2, floodTick = floodTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
   const W = 64, D = 64, H = 40, CS = 16, WL = 9;
   const B = { AIR: 0, GRASS: 1, DIRT: 2, STONE: 3, SAND: 4, LOG: 5, LEAF: 6, PLANK: 7, GLASS: 8, BRICK: 9, WATER: 10, FLR: 11, FLY: 12, LAMP: 13, PATH: 14, ROOF: 15, SNOW: 16, FENCE: 17, HAY: 18, CHEST: 19, SPRING: 20, RAINBOW: 21, NOTE: 22, STAR: 23, CANDY: 24, CLOUD: 25 };
   const INFO = [];
@@ -4531,11 +4582,12 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   const ITEMN = { pick: "Cuốc chim", axe: "Rìu", shovel: "Xẻng", feed: "Giỏ thức ăn", bucket: "Xô (vắt sữa)", hammer: "Búa thần", balloon: "Bóng bay", firework: "Pháo hoa" };
   const FOODP = {
     corn: [["M10.5 27.5 Q8.5 18 14 13 Q12.5 21 16 26.5Z", "#6fbf4a"], ["M14.5 6 C19.5 4.5 23.5 9.5 21.5 16.5 C19.8 22.5 15.8 24.5 13.6 22.6 C10.6 20 10.4 7.2 14.5 6Z", "#ffd54a", "#e0a020"], ["M14 10.5 L20.5 9.5 M13 14.5 L21.2 13.5 M13.4 18.5 L20.2 18", "none", "#e0a020"], ["M13.5 28.5 Q20.5 23 24.5 15.5 Q24.5 25 15.5 28.5Z", "#4fa83a"]],
+    fish: [["M4.5 16 C8 9.5 17 8.5 22 13.5 L28 9 L26.5 16 L28 23 L22 18.5 C17 23.5 8 22.5 4.5 16Z", "#ffa94d", "#e07b20"], ["M12 11.5 Q14 16 12 20.5", "none", "#e07b20"], ["M9.5 14.6 a1.5 1.5 0 1 0 .01 0Z", "#3a2e26"], ["M15.5 10.8 Q18 8 20.5 11", "none", "#e07b20"]],
     grass: [["M9 25 Q10 16 7.5 8.5 Q13 15 13.5 25Z", "#7cd05a"], ["M12.5 25 Q14.5 13 16 5.5 Q19.5 14.5 18.5 25Z", "#4fa83a"], ["M17.5 25 Q21 15 25.5 10 Q23.5 18 22.5 25Z", "#6fbf4a"], ["M8 24 H24 V27.5 H8Z", "#8b5a32"]],
     basket: [["M9 18 Q9 11 7 6 Q12 11 12.5 18Z", "#6fbf4a"], ["M11.5 18 Q13 10 14 5 Q16.5 11 15.5 18Z", "#4fa83a"], ["M18 5.5 C21.5 4.5 24.5 8 23 13.5 C22 17 19.5 18 18 17 C16 15.5 15.5 6.5 18 5.5Z", "#ffd54a", "#e0a020"], ["M16.5 18 Q15 12 18.5 9.5 Q18 14 20 17.5Z", "#4fa83a"], ["M5.5 16.5 H26.5 L24 28 H8Z", "#c08a50", "#8b5a32"], ["M7.2 20.5 H24.8 M7.9 24.3 H24.1 M12 16.5 L12.8 28 M16 16.5 V28 M20 16.5 L19.2 28", "none", "#8b5a32"]]
   };
-  const FOODN = { corn: "ngô", grass: "cỏ" };
-  const foodOf = (a) => a.t === "chicken" || a.t === "duck" ? "corn" : "grass";
+  const FOODN = { corn: "ngô", grass: "cỏ", fish: "cá" };
+  const foodOf = (a) => a.t === "croc" ? "fish" : a.t === "chicken" || a.t === "duck" ? "corn" : "grass";
   const slotOf = (k) => k[0] === "b" && !isNaN(+k.slice(1)) ? { b: +k.slice(1), name: INFO[+k.slice(1)].name, k } : { t: k, name: ITEMN[k], k };
   const keyOf = (s) => s.b ? "b" + s.b : s.t;
   const CLASSIC_SLOTS = ["pick", "axe", "shovel", "feed", "bucket", ...[1, 2, 3, 7, 5, 17, 18, 9, 15, 8, 4, 6, 13, 14, 11, 12, 16].map((id) => "b" + id)];
@@ -4613,7 +4665,8 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     chicken: { name: "Gà", baby: "Gà con", sp: 1.3, w: 0.45, h: 0.8, l: 0.6, egg: "gà", eggC: "#f3e6cf" },
     duck: { name: "Vịt", baby: "Vịt con", sp: 1.1, w: 0.45, h: 0.65, l: 0.6, swim: true, egg: "vịt", eggC: "#d9eee6" },
     cow: { name: "Bò", baby: "Bê con", sp: 1, w: 1.05, h: 1.6, l: 1.7, milk: "bò" },
-    buffalo: { name: "Trâu", baby: "Nghé", sp: 0.9, w: 1.2, h: 1.6, l: 1.8, milk: "trâu" }
+    buffalo: { name: "Trâu", baby: "Nghé", sp: 0.9, w: 1.2, h: 1.6, l: 1.8, milk: "trâu" },
+    croc: { name: "Cá sấu", baby: "Cá sấu con", sp: 0.75, w: 0.7, h: 0.55, l: 1.7, swim: true, egg: "cá sấu", eggC: "#f6f2e6" }
   };
   const animals = [], eggs = [], heartsA = [];
   let aniT = null, petT = 0;
@@ -5339,7 +5392,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     ["slots", "Chọn đồ trên thanh", { pc: "Phím " + K("1") + "–" + K("9") + " hoặc lăn chuột", phone: "Chạm ô ở thanh dưới", pad: K("LB") + " " + K("RB"), tv: "Phím số trên remote" }],
     ["toy", "Hộp đồ", { pc: "Phím " + K("E"), phone: "Nút hộp quà ở trên", pad: K("Y"), tv: K("Back") + " → Hộp đồ" }, 1],
     ["undo", "Hoàn tác (lỡ tay)", { pc: "Phím " + K("U"), phone: "Nút mũi tên cong ở trên", pad: "D-pad " + K("◀"), tv: K("Back") + " → Hoàn tác" }],
-    ["basket", "Cho ăn", { all: "Cầm Giỏ thức ăn, nhắm vào con vật rồi bấm Đặt. Gà vịt ăn ngô, trâu bò ăn cỏ." }],
+    ["basket", "Cho ăn", { all: "Cầm Giỏ thức ăn, nhắm vào con vật rồi bấm Đặt. Gà vịt ăn ngô, trâu bò ăn cỏ, cá sấu ăn cá. Cho gà, vịt, cá sấu ăn no sẽ đẻ trứng." }],
     ["milk", "Vắt sữa", { all: "Cầm Xô, nhắm vào bò hoặc trâu rồi bấm Đặt" }],
     ["pet", "Vuốt ve", { all: "Nhắm vào con vật rồi giữ Phá" }],
     ["name", "Đặt tên vật nuôi", { all: "Cầm Búa thần, nhắm vào con vật rồi bấm Đặt" }, 1],
@@ -5382,6 +5435,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   const TOASTK = [
     [/ăn ngô/i, "corn"],
     [/ăn cỏ/i, "grass"],
+    [/ăn cá/i, "fish"],
     [/ăn no|đang ăn|thức ăn|cho ăn|no rồi|rất vui/i, "basket"],
     [/sữa/i, "milk"],
     [/rương|mở khoá/i, "chest"],
@@ -5429,6 +5483,9 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   }), grass: cvTex2((x) => {
     bubble2(x);
     drawFood2(x, "grass", 48, 42, 2.1);
+  }), fish: cvTex2((x) => {
+    bubble2(x);
+    drawFood2(x, "fish", 48, 42, 2.1);
   }) };
   const BUB_F = cvTex2((x) => {
     bubble2(x);
@@ -5459,7 +5516,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     x.stroke();
   });
   const RINGS = {};
-  ["corn", "grass"].forEach((k) => RINGS[k] = Array.from({ length: 12 }, (_, i) => cvTex2((x) => {
+  ["corn", "grass", "fish"].forEach((k) => RINGS[k] = Array.from({ length: 12 }, (_, i) => cvTex2((x) => {
     x.fillStyle = "rgba(255,255,255,.92)";
     x.beginPath();
     x.arc(48, 48, 40, 0, 7);
