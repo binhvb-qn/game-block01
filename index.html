@@ -213,7 +213,42 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
 #mis{pointer-events:auto}.mr{cursor:pointer;border-radius:10px}.mr.speaking{background:#fff0f5}
 @media (prefers-reduced-motion:reduce){#ban{transition:none}}
 @media (prefers-reduced-motion:reduce){#name,#toast{transition:none}}
-</style></head><body>
+
+/* fallbacks for old TV browsers (no CSS grid / no flex gap) */
+.nogrid .mgrid,.nogrid .grid,.nogrid .modes,.nogrid .cols,.nogrid .hrows,.nogrid .hcards,.nogrid .lvreq,.nogrid .lvben{display:flex;flex-wrap:wrap;justify-content:flex-start;margin:-5px}
+.nogrid .mgrid{margin-top:7px}
+.nogrid .mgrid>*{flex:0 0 auto;width:calc(25% - 10px);margin:5px;box-sizing:border-box}.nogrid .mgrid>.big{width:calc(50% - 10px)}
+.nogrid .grid>*{flex:0 0 auto;width:calc(20% - 10px);margin:5px;box-sizing:border-box}
+.nogrid .modes>*{flex:1 1 200px;margin:5px;box-sizing:border-box}
+.nogrid .cols>*,.nogrid .hrows>*,.nogrid .hcards>*,.nogrid .lvreq>*,.nogrid .lvben>*{flex:1 1 250px;margin:4px;box-sizing:border-box}
+.nogrid .mt>*+*,.nogrid .toyb>*+*,.nogrid .modes.big .mode>*+*{margin-top:6px}
+.nogap .top>*+*,.nogap #bar>*+*,.nogap .row>*+*,.nogap .htabs>*+*,.nogap .zr>*+*,.nogap #cust .foot>*+*,.nogap .sw>*+*,.nogap .lvhead>*+*{margin-left:8px}
+.nogap .chips>*,.nogap .ptest>*,.nogap .wxc>*{margin:3px}
+.nogap .res>*+*,.nogap .set>*+*,.nogap .hrow>*+*,.nogap .hcard>*+*,.nogap .lvr>*+*,.nogap .lvbn>*+*,.nogap .mr>*+*,.nogap #toast>*+*,.nogap #ban>*+*,.nogap .pst>*+*,.nogap .pcal>*+*,.nogap .btn.play>*+*,.nogap .tb.ic>*+*,.nogap #boostB>*+*,.nogap #hint>*+*,.nogap .set>span>*+*{margin-left:8px}
+.nogap .ri>*+*{margin-left:3px}.nogap .set>span>svg,.nogap .tb.ic>svg{margin-right:8px}.nogap #mapw>*+*{margin-top:8px}.nogap .wxc .ws>*+*{margin-top:4px}
+.nogap #bGo{margin-top:16px}.nogap .modes{margin-bottom:6px}.nogap .row{flex-wrap:wrap}.nogap .row>*{margin-top:6px}
+/* TV: clearer focus + roomier menu */
+.tv .pf{outline:none!important;box-shadow:0 0 0 4px #fff,0 0 0 9px #2f7de1!important;transform:scale(1.05);z-index:3}.tv .pf:not(.xbtn){position:relative}
+.tv #menu .pc{width:960px;max-width:100%}.tv .mgrid .mt{min-height:132px;font-size:19px}.tv .mgrid .mt svg{width:60px;height:60px}
+.tv .mgrid .mt.big{font-size:24px}.tv .mgrid .mt.big svg{width:70px;height:70px}
+.tv .pc h2{font-size:30px}.tv .xbtn{width:56px;height:56px}
+</style>
+<script>(function() {
+  try {
+    var d = document.documentElement, c = window.CSS && CSS.supports;
+    if (!(c && CSS.supports("display", "grid"))) d.className += " nogrid";
+    var t = document.createElement("div");
+    t.style.cssText = "display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden";
+    t.appendChild(document.createElement("div"));
+    t.appendChild(document.createElement("div"));
+    (document.head || d).appendChild(t);
+    var ok = t.scrollHeight === 1;
+    t.parentNode.removeChild(t);
+    if (!ok) d.className += " nogap";
+  } catch (e) {
+  }
+})();
+</script></head><body>
 <canvas id="c"></canvas>
 <div id="water"></div><div id="flash"></div>
 <div class="cross"></div><div id="ring"></div>
@@ -1936,6 +1971,26 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       return true;
     }
     return false;
+  }, findPad2 = function() {
+    let gps = [];
+    try {
+      const fn = navigator.getGamepads || navigator.webkitGetGamepads;
+      gps = fn ? fn.call(navigator) || [] : [];
+    } catch (e) {
+    }
+    padSeen = 0;
+    for (let i = 0; i < gps.length; i++) {
+      const x = gps[i];
+      if (x) padSeen++;
+      if (x && x.connected !== false && x.buttons && x.buttons.length) return x;
+    }
+    if (padEvt) {
+      const x = gps[padEvt.index];
+      if (x && x.buttons && x.buttons.length) return x;
+      const r = padEvt.ref;
+      if (r && r.buttons && r.buttons.length) return r;
+    }
+    return null;
   }, bindOn2 = function(bd, g) {
     if (!bd || !g) return 0;
     if (bd.t === "b") {
@@ -1980,7 +2035,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     const g = padRaw;
     st.className = "pst" + (g ? " ok" : "");
     st.innerHTML = "<i></i><span></span>";
-    st.lastChild.textContent = g ? "Đã nhận tay cầm: " + (g.id ? String(g.id).slice(0, 48) : "Android") + (PADMAP[padId(g)] ? " · đang dùng nút đã cài" : g.mapping === "standard" ? " · kiểu chuẩn" : " · kiểu lạ, nên cài nút") : "Chưa thấy tay cầm. Cắm vào rồi bấm một nút bất kỳ.";
+    st.lastChild.textContent = !g && padEvt ? "TV báo đã cắm tay cầm (" + String(padEvt.id || "").slice(0, 40) + ") nhưng chưa đọc được nút. Hãy bấm vài nút trên tay cầm." : g ? "Đã nhận tay cầm: " + (g.id ? String(g.id).slice(0, 48) : "Android") + (PADMAP[padId(g)] ? " · đang dùng nút đã cài" : g.mapping === "standard" ? " · kiểu chuẩn" : " · kiểu lạ, nên cài nút") : "Chưa thấy tay cầm. Cắm vào rồi bấm một nút bất kỳ.";
   }, padTestTick2 = function(g, dt) {
     const pp = document.getElementById("padset");
     if (!pp || !pp.classList.contains("show")) return;
@@ -2128,13 +2183,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     if (bs && bs.seen) {
       const B2 = bs.btn;
       g = { buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: !!(B2 >> i & 1), value: B2 >> i & 1 })), axes: bs.ax };
-    } else {
-      const gps = navigator.getGamepads ? navigator.getGamepads() : [];
-      for (const x of gps) if (x && x.connected && x.buttons && x.buttons.length) {
-        g = x;
-        break;
-      }
-    }
+    } else g = findPad2();
     padRaw = g;
     if (g) g = vpad2(g);
     padTestTick2(g, dt);
@@ -2166,7 +2215,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       const dirN = b(13) || b(15) || ax(1) > 0.5 || ax(0) > 0.5 ? 1 : b(12) || b(14) || ax(1) < -0.5 || ax(0) < -0.5 ? -1 : 0;
       if (dirN && pad.navT <= 0) {
         pad.navT = 0.18;
-        setPF2(list[(i < 0 ? 0 : i + dirN + list.length) % list.length]);
+        setPF2(i < 0 ? list.find((x) => !x.classList.contains("xbtn")) || list[0] : list[(i + dirN + list.length) % list.length]);
       }
       if (!dirN) pad.navT = 0;
       const rd = remDown & 10 ? 1 : remDown & 5 ? -1 : 0;
@@ -2177,7 +2226,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       if (pressed(0) || remDown & 16) {
         const j = list.indexOf(pfEl);
         if (j >= 0) list[j].click();
-        else if (topPanel()) setPF2(list[0]);
+        else if (topPanel()) setPF2(list.find((x) => !x.classList.contains("xbtn")) || list[0]);
         else document.getElementById(custom ? "bDone" : "bGo").click();
       }
       if (pressed(1) && topPanel()) {
@@ -4320,7 +4369,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     });
     renderer.render(scene, camera);
   };
-  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, bindOn = bindOn2, hatDir = hatDir2, vpad = vpad2, snap = snap2, padStatus = padStatus2, padTestTick = padTestTick2, calShow = calShow2, calStart = calStart2, calNext = calNext2, calTick = calTick2, openPadSet = openPadSet2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, renderWx = renderWx2, wxNextTxt = wxNextTxt2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, calcFlood = calcFlood2, floodTick = floodTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
+  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, findPad = findPad2, bindOn = bindOn2, hatDir = hatDir2, vpad = vpad2, snap = snap2, padStatus = padStatus2, padTestTick = padTestTick2, calShow = calShow2, calStart = calStart2, calNext = calNext2, calTick = calTick2, openPadSet = openPadSet2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, renderWx = renderWx2, wxNextTxt = wxNextTxt2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, calcFlood = calcFlood2, floodTick = floodTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
   const W = 64, D = 64, H = 40, CS = 16, WL = 9;
   const B = { AIR: 0, GRASS: 1, DIRT: 2, STONE: 3, SAND: 4, LOG: 5, LEAF: 6, PLANK: 7, GLASS: 8, BRICK: 9, WATER: 10, FLR: 11, FLY: 12, LAMP: 13, PATH: 14, ROOF: 15, SNOW: 16, FENCE: 17, HAY: 18, CHEST: 19, SPRING: 20, RAINBOW: 21, NOTE: 22, STAR: 23, CANDY: 24, CLOUD: 25 };
   const INFO = [];
@@ -4627,6 +4676,13 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     else apply();
   }));
   const pad = { mx: 0, my: 0, jump: false, sprint: false, prev: [], on: false, navT: 0 };
+  let padEvt = null, padSeen = 0;
+  window.addEventListener("gamepadconnected", (ev) => {
+    if (ev && ev.gamepad) padEvt = { index: ev.gamepad.index, ref: ev.gamepad, id: ev.gamepad.id };
+  });
+  window.addEventListener("gamepaddisconnected", (ev) => {
+    if (padEvt && ev && ev.gamepad && ev.gamepad.index === padEvt.index) padEvt = null;
+  });
   const PMKEY = "thung-lung-khoi-padmap";
   let PADMAP = {};
   try {
