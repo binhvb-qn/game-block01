@@ -55,6 +55,12 @@ font-weight:800;font-size:15px;color:#4a3420;touch-action:none}
 #boostB{position:fixed;left:50%;bottom:calc(0px + 92px);bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;background:rgba(255,248,226,.92);box-shadow:0 3px 0 rgba(0,0,0,.15);font-weight:900;color:#c56a10;pointer-events:none}
 #boostB.on{display:inline-flex}#boostB svg{width:26px;height:26px}#boostB i{display:block;width:70px;height:8px;border-radius:4px;background:#f1e2c0;overflow:hidden}#boostB i b{display:block;height:100%;background:linear-gradient(90deg,#ffb21a,#ff6b3a)}
 .custom #boostB{display:none!important}@media(max-width:600px){.touch #boostB{left:calc(0px + 26px);left:calc(env(safe-area-inset-left) + 26px);transform:none;bottom:calc(0px + 232px);bottom:calc(env(safe-area-inset-bottom) + 232px)}}.tv #boostB{bottom:calc(3vh + 110px)}
+.pst{font-weight:800;color:#5a3d22;margin:6px 0 10px;display:flex;align-items:center;gap:8px}.pst i{width:12px;height:12px;border-radius:50%;background:#c9b9a2;flex:none}.pst.ok i{background:#5aa33a;box-shadow:0 0 0 4px rgba(90,163,58,.25)}
+.pcal{display:none;align-items:center;gap:14px;background:#f1e8d6;border-radius:18px;padding:12px 14px;margin-bottom:10px}.pcal.on{display:flex}.pico svg{width:64px;height:64px;display:block}.pcal b{display:block;font-size:22px;color:#3c6b2a}.pcal span{display:block;color:#6a4626;font-weight:700}
+.pbar{display:block;width:220px;max-width:100%;height:8px;border-radius:4px;background:#e2d3b6;margin-top:8px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:#5aa33a;font-size:0}
+.ptest{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ptest span{min-width:42px;padding:5px 7px;border-radius:10px;background:#f1e8d6;color:#6a4626;font-weight:800;font-size:13px;text-align:center}.ptest span.on{background:#5aa33a;color:#fff}.ptest em{font-style:normal;display:inline-block;width:52px;height:8px;border-radius:4px;background:#e2d3b6;position:relative;vertical-align:middle;margin-left:4px}.ptest em b{position:absolute;top:-2px;width:12px;height:12px;border-radius:50%;background:#8e5bc8;margin-left:-6px}
+.wxc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.wxc .ws{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:16px;background:#f1e8d6;color:#6a4626;font-weight:800;min-width:84px}.wxc .ws svg{width:48px;height:48px}.wxc .ws.on{background:#5aa33a;color:#fff;box-shadow:0 4px 0 #3b7423;transform:scale(1.08)}.wxc .ar{color:#b59a72;font-weight:900;font-size:20px}
+.wxn{text-align:center;font-weight:800;color:#5a3d22;margin:12px 0 0}.tv .wxc .ws{min-width:110px}.tv .wxc .ws svg{width:64px;height:64px}
 #start{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;display:grid;align-items:center;place-items:center;padding:16px;background:rgba(28,44,36,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #start.hide{display:none}
 .card{width:560px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffaf0;border-radius:22px;padding:24px 24px 20px;box-shadow:0 8px 0 rgba(70,48,24,.25),0 20px 50px rgba(0,0,0,.25)}
@@ -239,18 +245,20 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
 <div class="set"><span>Âm thanh</span><div class="chips" data-set="sfx"><button data-v="1">Bật</button><button data-v="0">Tắt</button></div></div>
 <div class="set"><span>Giọng đọc</span><div class="chips" data-set="voice"><button data-v="1">Bật</button><button data-v="0">Tắt</button></div></div>
 <div class="set"><span>Chế độ TV</span><div class="chips" data-set="tv"><button data-v="1">Bật</button><button data-v="0">Tắt</button></div></div>
+<div class="set"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10 H23 C27 10 29.5 14 30 19 C30.5 24 28 26 26 26 C24 26 22.5 23.5 21 22 H11 C9.5 23.5 8 26 6 26 C4 26 1.5 24 2 19 C2.5 14 5 10 9 10Z" fill="#8e5bc8"/><path d="M8 15 V20 M5.5 17.5 H10.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="15.5" r="1.6" fill="#ffd34a"/><circle cx="25" cy="18.5" r="1.6" fill="#ff7a7a"/><circle cx="19" cy="18.5" r="1.6" fill="#7ad0ff"/><circle cx="22" cy="21" r="1.6" fill="#8fe07a"/></svg>Tay cầm</span><div class="chips"><button id="bPadSet">Kiểm tra &amp; cài nút</button></div></div>
 <div class="set"><span>Đồ hoạ</span><div class="chips" data-set="q"><button data-v="high">Đẹp</button><button data-v="low">Nhẹ</button><button data-v="lowest">Rất nhẹ</button></div></div>
 <h2 class="sh">Dành cho bố mẹ</h2><div class="set"><span>Nhắc nghỉ mắt</span><div class="chips" data-set="timer"><button data-v="0">Tắt</button><button data-v="20">20 phút</button><button data-v="30">30 phút</button><button data-v="45">45 phút</button><button data-v="60">60 phút</button></div></div>
 <div class="set"><span>Khoá phụ huynh</span><div class="chips" data-set="lock"><button data-v="1">Bật</button><button data-v="0">Tắt</button></div></div>
 <div class="row"><button class="btn sec" id="bReset">Làm lại thế giới</button></div>
 <p class="small" style="margin:10px 0 0">Khoá phụ huynh hỏi một phép nhân trước khi đổi giờ nghỉ hoặc làm lại thế giới.</p></div></div>
+<div class="panel" id="padset"><div class="pc"><button class="xbtn" data-close="padset" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Tay cầm</h2><p class="pst" id="padSt"></p><div class="pcal" id="padCal"><div class="pico" id="padIco"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10 H23 C27 10 29.5 14 30 19 C30.5 24 28 26 26 26 C24 26 22.5 23.5 21 22 H11 C9.5 23.5 8 26 6 26 C4 26 1.5 24 2 19 C2.5 14 5 10 9 10Z" fill="#8e5bc8"/><path d="M8 15 V20 M5.5 17.5 H10.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="15.5" r="1.6" fill="#ffd34a"/><circle cx="25" cy="18.5" r="1.6" fill="#ff7a7a"/><circle cx="19" cy="18.5" r="1.6" fill="#7ad0ff"/><circle cx="22" cy="21" r="1.6" fill="#8fe07a"/></svg></div><div><b id="padAsk"></b><span id="padFor"></span><i class="pbar"><b id="padProg"></b></i></div></div><div class="ptest" id="padTest"></div><div class="row"><button class="btn" id="bPadGo">Cài nút từng bước</button><button class="btn sec" id="bPadSkip">Bỏ qua nút này</button><button class="btn sec" id="bPadClr">Dùng mặc định</button></div><p class="small">Cắm tay cầm (USB hoặc Bluetooth) rồi bấm một nút bất kỳ để TV nhận. Nếu bấm nút mà game làm sai việc, chọn “Cài nút từng bước” và bấm lần lượt từng nút theo hướng dẫn.</p></div></div>
 <div class="panel" id="lvl"><div class="pc"><button class="xbtn" data-close="lvl" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Nâng cấp thung lũng</h2>
 <div class="lvhead"><div class="lvbig" id="lvNow"></div><svg viewBox="0 0 24 24" class="lvarrow"><path d="M4 12h14M13 6l6 6-6 6" stroke="#5aa33a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lvbig next" id="lvNext"></div></div>
 <h3 class="lvh">Cần thu thập</h3><div class="lvreq" id="lvReq"></div>
 <h3 class="lvh">Phần thưởng</h3><div class="lvben" id="lvBen"></div>
 <div class="row" style="justify-content:center"><button class="btn play" id="lvGo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M16 23V10M10 15l6-6 6 6" stroke="#5aa33a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nâng cấp</span></button></div>
 </div></div>
-<div class="panel" id="wx"><div class="pc"><button class="xbtn" data-close="wx" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Thời tiết</h2><div class="mgrid" id="wxGrid"></div></div></div>
+<div class="panel" id="wx"><div class="pc"><button class="xbtn" data-close="wx" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Thời tiết</h2><p class="small" style="margin:0 0 8px">Thời tiết tự đổi theo vòng: nắng → mưa → gió → bão → lũ → nắng.</p><div class="wxc" id="wxGrid"></div><p class="wxn" id="wxNext"></p></div></div>
 <div class="panel" id="toy"><div class="pc"><button class="xbtn" data-close="toy" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Hộp đồ</h2><p class="small">Chọn một món, nó sẽ vào ô đang chọn trên thanh dưới.</p><div class="grid" id="toyGrid"></div></div></div>
 <div class="panel" id="book"><div class="pc"><button class="xbtn" data-close="book" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2>Sổ sticker</h2><p id="bookInfo" class="small"></p><div class="grid" id="bookGrid"></div></div></div>
 <div class="panel" id="nd"><div class="pc"><button class="xbtn" data-close="nd" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7 7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="ndT">Đặt tên</h2><input id="ndIn" maxlength="12" autocomplete="off" placeholder="Gõ tên hoặc chọn bên dưới"><div class="chips ndsug" id="ndSug"></div><div class="row"><button class="btn" id="ndOk">Lưu tên</button></div></div></div>
@@ -968,7 +976,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       armL.rotation.x = -sw3;
       armR.rotation.x = sw3 - (swing > 0 ? Math.abs(Math.sin(swing)) * 0.9 : 0);
     }
-    document.getElementById("water").style.display = get2(Math.floor(camera.position.x), Math.floor(camera.position.y), Math.floor(camera.position.z)) === B.WATER ? "block" : "none";
+    document.getElementById("water").style.display = camera.position.y < WX.floodY || get2(Math.floor(camera.position.x), Math.floor(camera.position.y), Math.floor(camera.position.z)) === B.WATER ? "block" : "none";
   }, topOf2 = function(x, z) {
     for (let y = H - 1; y >= 0; y--) {
       const id = world[I(x, y, z)];
@@ -1106,6 +1114,14 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
           yy--;
         }
         deep = d >= 2;
+      }
+      if (WX.floodY > 0 && P.y + 0.4 < WX.floodY) {
+        P.water = true;
+        const gy = groundY2(fx, fz) + 1;
+        if (WX.floodY - gy >= 1.6) {
+          deep = true;
+          P.surf = Math.max(P.surf, WX.floodY - 0.12);
+        }
       }
       P.swim = deep && P.y < P.surf - 0.3;
     }
@@ -1637,7 +1653,10 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       }
     }
     const gnd = groundAt2(a.x, a.z, a.y, T.swim);
-    if (gnd) {
+    if (WX.floodY > (gnd ? gnd.y : a.y) + 0.3) {
+      a.swimming = true;
+      a.y += (WX.floodY - 0.35 + Math.sin(performance.now() / 500 + a.seed) * 0.06 - a.y) * Math.min(1, dt * 3);
+    } else if (gnd) {
       a.swimming = gnd.w;
       a.y = gnd.y > a.y ? Math.min(gnd.y, a.y + dt * 6) : Math.max(gnd.y, a.y - dt * 8);
     } else if (a.y > 0 && !isSolid(get2(Math.floor(a.x), Math.floor(a.y) - 1, Math.floor(a.z))) && get2(Math.floor(a.x), Math.floor(a.y) - 1, Math.floor(a.z)) !== B.WATER) a.y -= dt * 6;
@@ -1917,6 +1936,160 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       return true;
     }
     return false;
+  }, bindOn2 = function(bd, g) {
+    if (!bd || !g) return 0;
+    if (bd.t === "b") {
+      const x = g.buttons[bd.i];
+      return x ? x.pressed ? 1 : x.value || 0 : 0;
+    }
+    const v = g.axes[bd.i];
+    if (v == null) return 0;
+    if (Math.abs(bd.v) > 0.9) return v * Math.sign(bd.v) > 0.5 ? 1 : 0;
+    return Math.abs(v - bd.v) < 0.12 ? 1 : 0;
+  }, hatDir2 = function(g) {
+    if (!g || g.mapping === "standard" || g.axes.length < 10) return null;
+    const v = g.axes[9];
+    if (Math.abs(v) > 1.05) return [0, 0, 0, 0];
+    const n = (x) => Math.abs(v - x) < 0.15;
+    return [n(-1) || n(1) ? 1 : 0, n(0.14) ? 1 : 0, n(0.71) ? 1 : 0, n(-0.43) ? 1 : 0];
+  }, vpad2 = function(g) {
+    const m = PADMAP[padId(g)];
+    if (!m) {
+      const h = hatDir2(g);
+      if (!h) return g;
+      const bt = g.buttons.slice();
+      for (let i = 0; i < 4; i++) if (h[i]) bt[12 + i] = { pressed: true, value: 1 };
+      return { id: g.id, mapping: g.mapping, buttons: bt, axes: g.axes };
+    }
+    const buttons = [];
+    for (let i = 0; i < 17; i++) {
+      const bd = m.b[i];
+      const v = bd ? bindOn2(bd, g) : g.buttons[i] ? g.buttons[i].pressed ? 1 : g.buttons[i].value || 0 : 0;
+      buttons.push({ pressed: v > 0.5, value: v });
+    }
+    const axes = [0, 1, 2, 3].map((i) => {
+      const a = m.a[i];
+      return a ? (g.axes[a.i] || 0) * a.s : g.axes[i] || 0;
+    });
+    return { id: g.id, mapping: "standard", buttons, axes };
+  }, snap2 = function(g) {
+    return { b: g.buttons.map((x) => !!(x && (x.pressed || x.value > 0.5))), a: Array.from(g.axes) };
+  }, padStatus2 = function() {
+    const st = document.getElementById("padSt");
+    if (!st) return;
+    const g = padRaw;
+    st.className = "pst" + (g ? " ok" : "");
+    st.innerHTML = "<i></i><span></span>";
+    st.lastChild.textContent = g ? "Đã nhận tay cầm: " + (g.id ? String(g.id).slice(0, 48) : "Android") + (PADMAP[padId(g)] ? " · đang dùng nút đã cài" : g.mapping === "standard" ? " · kiểu chuẩn" : " · kiểu lạ, nên cài nút") : "Chưa thấy tay cầm. Cắm vào rồi bấm một nút bất kỳ.";
+  }, padTestTick2 = function(g, dt) {
+    const pp = document.getElementById("padset");
+    if (!pp || !pp.classList.contains("show")) return;
+    padStT -= dt;
+    if (padStT <= 0) {
+      padStT = 0.5;
+      padStatus2();
+    }
+    const el = document.getElementById("padTest");
+    const N = ["A", "B", "X", "Y", "LB", "RB", "LT", "RT", "Sel", "Start", "L3", "R3", "▲", "▼", "◀", "▶"];
+    if (!el.firstChild) {
+      el.innerHTML = N.map((n) => "<span>" + n + "</span>").join("") + [0, 1, 2, 3].map((i) => "<span>" + ["LX", "LY", "RX", "RY"][i] + "<em><b></b></em></span>").join("");
+    }
+    const sp = el.children;
+    for (let i = 0; i < 16; i++) {
+      const on = !!(g && g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.5));
+      if (sp[i].classList.contains("on") !== on) sp[i].classList.toggle("on", on);
+    }
+    for (let i = 0; i < 4; i++) {
+      const v = g ? Math.max(-1, Math.min(1, g.axes[i] || 0)) : 0;
+      sp[16 + i].querySelector("b").style.left = 50 + v * 50 + "%";
+    }
+  }, calShow2 = function() {
+    const c = document.getElementById("padCal");
+    c.classList.toggle("on", !!CAL);
+    document.getElementById("bPadSkip").style.display = CAL ? "" : "none";
+    document.getElementById("bPadGo").textContent = CAL ? "Dừng cài" : "Cài nút từng bước";
+    if (!CAL) return;
+    const st = CSTEPS[CAL.k];
+    document.getElementById("padAsk").textContent = (st[0] === "b" ? "Bấm nút " : "") + st[2];
+    document.getElementById("padFor").textContent = st[3];
+    document.getElementById("padProg").style.width = CAL.k / CSTEPS.length * 100 + "%";
+  }, calStart2 = function() {
+    const g = padRaw;
+    if (!g) {
+      padStatus2();
+      sayNo2();
+      toast2("Chưa thấy tay cầm. Bấm một nút trên tay cầm trước nhé");
+      return;
+    }
+    CAL = { id: padId(g), k: 0, m: { b: [], a: [] }, rest: snap2(g), wait: 0.4 };
+    calShow2();
+    sfx2("pop");
+  }, calNext2 = function(bd) {
+    const st = CSTEPS[CAL.k];
+    if (bd) (st[0] === "b" ? CAL.m.b : CAL.m.a)[st[1]] = bd;
+    CAL.k++;
+    CAL.wait = 0.35;
+    CAL.release = !!bd;
+    if (bd) {
+      tone2(880, 1320, 0.09, 0.08, "triangle");
+    }
+    if (CAL.k >= CSTEPS.length) {
+      PADMAP[CAL.id] = CAL.m;
+      try {
+        localStorage.setItem(PMKEY, JSON.stringify(PADMAP));
+      } catch (e) {
+      }
+      CAL = null;
+      calShow2();
+      padStatus2();
+      [523, 659, 784, 1047].forEach((f, i) => tone2(f, f, 0.14, 0.08, "triangle", i * 0.09));
+      toast2("Xong! Đã lưu cách bấm của tay cầm");
+      return;
+    }
+    calShow2();
+  }, calTick2 = function(g, dt) {
+    if (!g) {
+      return;
+    }
+    if (padId(g) !== CAL.id) return;
+    const s = snap2(g);
+    if (CAL.wait > 0) {
+      CAL.wait -= dt;
+      return;
+    }
+    if (CAL.release) {
+      const busy = s.b.some((x, i) => x && !CAL.rest.b[i]) || s.a.some((v, i) => {
+        const r = CAL.rest.a[i] || 0;
+        return Math.abs(v - r) > 0.4 || Math.abs(r) > 1.05 && Math.abs(v) <= 1.05;
+      });
+      if (busy) return;
+      CAL.release = false;
+    }
+    const st = CSTEPS[CAL.k];
+    if (st[0] === "b") {
+      const i = s.b.findIndex((x, j) => x && !CAL.rest.b[j]);
+      if (i >= 0) return calNext2({ t: "b", i });
+    }
+    let bi = -1, bd = 0;
+    s.a.forEach((v, i) => {
+      const r = CAL.rest.a[i] || 0, d = v - r, hat = Math.abs(r) > 1.05 && Math.abs(v) <= 1.05;
+      if ((Math.abs(d) > 0.6 || hat) && (hat ? 9 : Math.abs(d)) > Math.abs(bd)) {
+        bd = hat ? 9 * Math.sign(d || 1) : d;
+        bi = i;
+      }
+    });
+    if (bi >= 0) {
+      const v = s.a[bi];
+      if (st[0] === "b") calNext2({ t: "a", i: bi, v: Math.round(v * 100) / 100 });
+      else calNext2({ i: bi, s: Math.sign(bd) });
+    }
+  }, openPadSet2 = function() {
+    openPanel2("padset");
+    CAL = null;
+    calShow2();
+    padStatus2();
+    const t = document.getElementById("padTest");
+    if (t) t.innerHTML = "";
   }, navList2 = function() {
     const tp = topPanel();
     if (tp) return [...tp.querySelectorAll("button:not([disabled])")];
@@ -1957,10 +2130,20 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       g = { buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: !!(B2 >> i & 1), value: B2 >> i & 1 })), axes: bs.ax };
     } else {
       const gps = navigator.getGamepads ? navigator.getGamepads() : [];
-      for (const x of gps) if (x && x.connected) {
+      for (const x of gps) if (x && x.connected && x.buttons && x.buttons.length) {
         g = x;
         break;
       }
+    }
+    padRaw = g;
+    if (g) g = vpad2(g);
+    padTestTick2(g, dt);
+    if (CAL) {
+      calTick2(padRaw, dt);
+      pad.prev = g ? g.buttons.map((x, i) => !!(x && (x.pressed || x.value > 0.4))) : [];
+      pad.mx = pad.my = 0;
+      pad.jump = false;
+      return;
     }
     if (g && !pad.on) {
       pad.on = true;
@@ -3019,6 +3202,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     document.getElementById(id).classList.add("show");
     setPF2(null);
   }, closePanel2 = function(id) {
+    if (id === "padset") CAL = null;
     document.getElementById(id).classList.remove("show");
     setPF2(null);
     if (!topPanel() && wasPlaying && startEl.classList.contains("hide")) {
@@ -3681,23 +3865,34 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       if (Math.hypot(P.x - x, P.z - z) < 14) sparkle2(x + 0.5, y + 1.5, z + 0.5, 2);
       break;
     }
-  }, wxIconKey2 = function() {
-    return SET.weather && SET.weather !== "auto" ? SET.weather : WX.cur;
   }, renderWx2 = function() {
     const k = WX.cur;
     document.getElementById("bWx").innerHTML = WXI[k][1];
     document.getElementById("bWx2").innerHTML = WXI[k][1] + "<span>Thời tiết</span>";
-    const cur = SET.weather || "auto";
-    document.getElementById("wxGrid").innerHTML = Object.keys(WXI).map((m) => `<button class="mt${m === cur ? " on" : ""}" data-w="${m}">${WXI[m][1]}<span>${WXI[m][0]}</span></button>`).join("");
+    document.getElementById("wxGrid").innerHTML = WXC.map((m, i) => (i ? '<span class="ar">→</span>' : "") + `<div class="ws${m === k ? " on" : ""}">${WXI[m][1]}<span>${WXI[m][0]}</span></div>`).join("");
+    wxNextTxt2();
+  }, wxNextTxt2 = function() {
+    const el = document.getElementById("wxNext");
+    if (!el) return;
+    const n = WXC[(WXC.indexOf(WX.cur) + 1) % WXC.length];
+    el.textContent = "Sắp tới: " + WXI[n][0] + " sau khoảng " + Math.max(1, Math.ceil(WX.t)) + " giây";
   }, setWeather2 = function(c, quiet) {
     if (WX.cur === c) return;
     const was = WX.cur;
     WX.cur = c;
-    WX.t = c === "sun" ? 140 + Math.random() * 120 : c === "rain" ? 70 + Math.random() * 40 : 55 + Math.random() * 30;
-    if ((was === "rain" || was === "storm") && c === "sun") setTimeout(showRainbow2, 1500);
-    if (c === "tornado") spawnTornado2();
+    WX.t = WXD[c];
+    if (was === "flood" && c === "sun") setTimeout(showRainbow2, 1500);
+    if (c === "wind") spawnTornado2();
+    if (c === "flood") {
+      WX.floodMsg = 0;
+      if (!WX.flood) calcFlood2();
+      if (AU.ctx) {
+        noiseHit2(2.5, 0.25, "lowpass", 500, 120);
+        noiseHit2(3, 0.15, "bandpass", 900, 300, 0.6);
+      }
+    }
     if (!quiet) {
-      const msg = { sun: "Trời nắng đẹp rồi!", rain: "Trời mưa rồi, mưa xong sẽ có cầu vồng!", storm: "Bão đến! Trú vào nhà nhé, các bạn vật nuôi chạy về chuồng.", tornado: "Có lốc xoáy! Lại gần sẽ bay vù vù!" }[c];
+      const msg = { sun: "Trời nắng đẹp rồi!", rain: "Trời mưa rồi, mưa xong sẽ có cầu vồng!", storm: "Bão đến! Trú vào nhà nhé, các bạn vật nuôi chạy về chuồng.", wind: "Gió to quá! Có cả lốc xoáy, lại gần sẽ bay vù vù!", flood: "Lũ đến! Nước dâng ngập hết đất. Bơi lên nào!" }[c];
       toast2(msg);
     }
     renderWx2();
@@ -3733,7 +3928,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     const T = WX.tor;
     if (!T) return;
     const g = T.g;
-    const want = WX.cur === "tornado" ? 1 : 0;
+    const want = WX.cur === "wind" ? 1 : 0;
     WX.torF += (want - WX.torF) * Math.min(1, dt * 0.8);
     T.mat.opacity = 0.55 * WX.torF;
     g.scale.setScalar(0.2 + 0.8 * WX.torF);
@@ -3779,6 +3974,54 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
         if (a.hop <= 0 && Math.random() < dt * 2) a.hop = 0.5;
       }
     }
+  }, calcFlood2 = function() {
+    let lo = 99, hi = 0;
+    for (let x = 0; x < W; x += 2) for (let z = 0; z < D; z += 2) {
+      const y = groundY2(x, z);
+      if (y < lo) lo = y;
+      if (y > hi) hi = y;
+    }
+    WX.fBase = lo;
+    WX.fTop = Math.min(H - 3, hi + 1.6);
+  }, floodTick2 = function(dt, t) {
+    let want = 0;
+    if (WX.cur === "flood") {
+      const u = 1 - WX.t / WXD.flood;
+      want = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : Math.max(0, (1 - u) / 0.35);
+    }
+    const was = WX.flood;
+    WX.flood += (want - WX.flood) * Math.min(1, dt * 1.5);
+    if (WX.flood < 4e-3) {
+      WX.flood = 0;
+      WX.floodY = 0;
+      floodMesh.visible = false;
+      return;
+    }
+    const ease = WX.flood * WX.flood * (3 - 2 * WX.flood);
+    WX.floodY = WX.fBase + (WX.fTop - WX.fBase) * ease;
+    floodMesh.visible = true;
+    floodMesh.position.y = WX.floodY - 0.1;
+    const a = floodMesh.geometry.attributes.position, bs = floodMesh.userData.base;
+    if (SET.q !== "lowest") {
+      for (let i = 0; i < a.count; i++) {
+        const x = bs[i * 3], z = bs[i * 3 + 2];
+        a.array[i * 3 + 1] = Math.sin(x * 0.45 + t * 1.6) * 0.12 + Math.cos(z * 0.38 + t * 1.2) * 0.1;
+      }
+      a.needsUpdate = true;
+    }
+    if (WX.cur === "flood" && was < 0.97 && WX.flood >= 0.97 && !WX.floodMsg) {
+      WX.floodMsg = 1;
+      toast2("Nước ngập hết rồi! Bơi quanh thung lũng nào");
+      stat2("flood");
+    }
+    if (WX.cur === "flood" && want < WX.flood - 0.05 && WX.floodMsg === 1) {
+      WX.floodMsg = 2;
+      toast2("Nước đang rút dần rồi!");
+    }
+    if (playing && WX.flood > 0.05 && Math.random() < dt * 2 * QF()) {
+      const ang = Math.random() * 6.28, r = 2 + Math.random() * 7;
+      ringFx2(P.x + Math.cos(ang) * r, WX.floodY, P.z + Math.sin(ang) * r);
+    }
   }, lightning2 = function() {
     const ang = Math.random() * 6.28, dist = 18 + Math.random() * 25, x = P.x + Math.cos(ang) * dist, z = P.z + Math.sin(ang) * dist, gy = groundY2(Math.max(1, Math.min(W - 2, x | 0)), Math.max(1, Math.min(D - 2, z | 0))) + 1;
     const pts = [];
@@ -3812,21 +4055,19 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       noiseHit2(2.4, 0.25, "lowpass", 120, 40, 0.3);
     }, delay * 1e3);
   }, weatherTick2 = function(dt, t) {
-    const forced = SET.weather && SET.weather !== "auto";
-    if (forced) {
-      if (WX.cur !== SET.weather) setWeather2(SET.weather, true);
-    } else if (MODE !== "adv") {
-      if (WX.cur !== "sun") setWeather2("sun", true);
-    } else {
+    if (playing) {
       WX.t -= dt;
-      if (WX.t <= 0 && playing) {
-        const r = Math.random();
-        setWeather2(WX.cur !== "sun" ? "sun" : r < 0.5 ? "rain" : r < 0.75 ? "storm" : "tornado");
+      if (WX.t <= 0) setWeather2(WXC[(WXC.indexOf(WX.cur) + 1) % WXC.length]);
+      wxUiT -= dt;
+      if (wxUiT <= 0) {
+        wxUiT = 1;
+        if (document.getElementById("wx").classList.contains("show")) wxNextTxt2();
       }
     }
-    WX.rain = WX.cur === "rain" ? 1 : WX.cur === "storm" ? 1 : WX.cur === "tornado" ? 0.35 : 0;
-    WX.stormF += ((WX.cur === "storm" ? 1 : WX.cur === "tornado" ? 0.4 : 0) - WX.stormF) * Math.min(1, dt * 0.4);
-    const wT = WX.cur === "storm" ? 1 : WX.cur === "tornado" ? 0.6 : WX.cur === "rain" ? 0.15 : 0;
+    floodTick2(dt, t);
+    WX.rain = WX.cur === "rain" ? 1 : WX.cur === "storm" ? 1 : WX.cur === "flood" ? WX.t > WXD.flood * 0.55 ? 0.7 : 0 : WX.cur === "wind" ? 0.15 : 0;
+    WX.stormF += ((WX.cur === "storm" ? 1 : WX.cur === "flood" ? WX.t > WXD.flood * 0.55 ? 0.5 : 0 : WX.cur === "wind" ? 0.45 : 0) - WX.stormF) * Math.min(1, dt * 0.4);
+    const wT = WX.cur === "storm" ? 1 : WX.cur === "wind" ? 0.85 : WX.cur === "rain" ? 0.15 : WX.cur === "flood" ? 0.2 : 0;
     WX.wind += (wT - WX.wind) * Math.min(1, dt * 0.5);
     WX.flash = Math.max(0, WX.flash - dt * 4);
     if (WX.cur === "storm" && WX.stormF > 0.6) {
@@ -3841,7 +4082,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       const near = WX.tor ? Math.max(0, 1 - Math.hypot(P.x - WX.tor.g.position.x, P.z - WX.tor.g.position.z) / 25) * WX.torF : 0;
       AU.wind.gain.setTargetAtTime(Math.min(0.35, WX.wind * 0.16 + near * 0.3) * (0.8 + 0.2 * Math.sin(t * 1.7)), AU.ctx.currentTime, 0.4);
     }
-    if (WX.cur === "tornado" && !WX.tor) spawnTornado2();
+    if (WX.cur === "wind" && !WX.tor) spawnTornado2();
     tornadoTick2(dt, t);
     const showSun = WX.cur === "sun" && nightF < 0.5 && rainF < 0.2;
     sdir.copy(sun.position).sub(sun.target.position).normalize();
@@ -4079,7 +4320,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     });
     renderer.render(scene, camera);
   };
-  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, wxIconKey = wxIconKey2, renderWx = renderWx2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
+  var def = def2, get = get2, put = put2, saveProf = saveProf2, hash = hash2, vn = vn2, hgt = hgt2, gen = gen2, loadEdits = loadEdits2, saveNow = saveNow2, aoFor = aoFor2, addBox = addBox2, buildChunk = buildChunk2, buildAll = buildAll2, rebuildAt = rebuildAt2, burst = burst2, foodSVG = foodSVG2, drawFood = drawFood2, buildSlots = buildSlots2, icon = icon2, renderBar = renderBar2, select = select2, buildHeld = buildHeld2, abox = abox2, limb = limb2, nameTag = nameTag2, buildAvatar = buildAvatar2, setZoom = setZoom2, zoomStep = zoomStep2, updateCamera = updateCamera2, topOf = topOf2, drawBase = drawBase2, drawMap = drawMap2, toggleMap = toggleMap2, spawn = spawn2, collides = collides2, physics = physics2, ray = ray2, setBlock = setBlock2, undo = undo2, breakTime = breakTime2, doBreak = doBreak2, place = place2, ab = ab2, grp = grp2, mkBird = mkBird2, mkBovine = mkBovine2, addAnimal = addAnimal2, groundAt = groundAt2, getHeart = getHeart2, hearts = hearts2, layEgg = layEgg2, spawnBaby = spawnBaby2, interact = interact2, updAnimal = updAnimal2, updateAnimals = updateAnimals2, rayAnimal = rayAnimal2, showHint = showHint2, hintTap = hintTap2, updRes = updRes2, saveFarm = saveFarm2, colTop = colTop2, spawnDefaults = spawnDefaults2, clearFarm = clearFarm2, loadFarm = loadFarm2, resetFarm = resetFarm2, buildFx = buildFx2, updateFx = updateFx2, saveSet = saveSet2, applyTV = applyTV2, applyQuality = applyQuality2, syncSetUI = syncSetUI2, remoteAct = remoteAct2, backAct = backAct2, bindOn = bindOn2, hatDir = hatDir2, vpad = vpad2, snap = snap2, padStatus = padStatus2, padTestTick = padTestTick2, calShow = calShow2, calStart = calStart2, calNext = calNext2, calTick = calTick2, openPadSet = openPadSet2, navList = navList2, setPF = setPF2, readBr = readBr2, pollPad = pollPad2, clearDist = clearDist2, sw = sw2, chips = chips2, renderCust = renderCust2, saveAv = saveAv2, openCust = openCust2, closeCust = closeCust2, kc = kc2, tryLock = tryLock2, joyHome = joyHome2, hold = hold2, updEat = updEat2, eatFx = eatFx2, eatFood = eatFood2, boostTick = boostTick2, loopNoise = loopNoise2, chain = chain2, auInit = auInit2, applyAudio = applyAudio2, tone = tone2, noiseHit = noiseHit2, sfx = sfx2, animalVoice = animalVoice2, mNote = mNote2, mPad = mPad2, musicTick = musicTick2, playNoteAt = playNoteAt2, ambientAudio = ambientAudio2, addFx = addFx2, sparkle = sparkle2, confetti = confetti2, popFx = popFx2, splashFx = splashFx2, noteFloat = noteFloat2, releaseBalloon = releaseBalloon2, launchFirework = launchFirework2, explode = explode2, updateFxs = updateFxs2, updateSky = updateSky2, fishJump = fishJump2, updFish = updFish2, hotAir = hotAir2, updWorldLife = updWorldLife2, shootingStar = shootingStar2, sparkleShower = sparkleShower2, updEvents = updEvents2, advGen = advGen2, chestHints = chestHints2, openChest = openChest2, hatchGold = hatchGold2, stickerSVG = stickerSVG2, misProg = misProg2, fillActive = fillActive2, renderMissions = renderMissions2, stat = stat2, statSave = statSave2, checkTower = checkTower2, banner = banner2, nextBan = nextBan2, openPanel = openPanel2, closePanel = closePanel2, openToy = openToy2, openBook = openBook2, openName = openName2, saveName = saveName2, setTag = setTag2, animalExtras = animalExtras2, openRest = openRest2, restTick = restTick2, gate = gate2, syncModeUI = syncModeUI2, enterMode = enterMode2, restoreHouse = restoreHouse2, openMenu = openMenu2, syncMute = syncMute2, swimArms = swimArms2, ringFx = ringFx2, hIcon = hIcon2, renderHelp = renderHelp2, toastIcon = toastIcon2, cvTex = cvTex2, hay = hay2, bubble = bubble2, mouthOf = mouthOf2, throwFood = throwFood2, startEat = startEat2, crumbs = crumbs2, eatTick = eatTick2, showBadge = showBadge2, fedDone = fedDone2, feedBubble = feedBubble2, matTex = matTex2, floatGain = floatGain2, addRes = addRes2, harvest = harvest2, bput = bput2, bflush = bflush2, groundY = groundY2, flatten = flatten2, fenceRect = fenceRect2, treeAt = treeAt2, buildLand = buildLand2, landChest = landChest2, rebuildLands = rebuildLands2, renderLvl = renderLvl2, openLvl = openLvl2, regrowTick = regrowTick2, renderWx = renderWx2, wxNextTxt = wxNextTxt2, setWeather = setWeather2, showRainbow = showRainbow2, spawnTornado = spawnTornado2, tornadoTick = tornadoTick2, calcFlood = calcFlood2, floodTick = floodTick2, lightning = lightning2, weatherTick = weatherTick2, pickVoice = pickVoice2, cleanSpeech = cleanSpeech2, duck = duck2, markSay = markSay2, speak = speak2, stopSpeak = stopSpeak2, sayFrom = sayFrom2, b64buf = b64buf2, loadClips = loadClips2, jingleTick = jingleTick2, stopJingle = stopJingle2, sayNo = sayNo2, kidsFrame = kidsFrame2, toast = toast2, resize = resize2, frame = frame2;
   const W = 64, D = 64, H = 40, CS = 16, WL = 9;
   const B = { AIR: 0, GRASS: 1, DIRT: 2, STONE: 3, SAND: 4, LOG: 5, LEAF: 6, PLANK: 7, GLASS: 8, BRICK: 9, WATER: 10, FLR: 11, FLY: 12, LAMP: 13, PATH: 14, ROOF: 15, SNOW: 16, FENCE: 17, HAY: 18, CHEST: 19, SPRING: 20, RAINBOW: 21, NOTE: 22, STAR: 23, CANDY: 24, CLOUD: 25 };
   const INFO = [];
@@ -4386,8 +4627,37 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     else apply();
   }));
   const pad = { mx: 0, my: 0, jump: false, sprint: false, prev: [], on: false, navT: 0 };
+  const PMKEY = "thung-lung-khoi-padmap";
+  let PADMAP = {};
+  try {
+    PADMAP = JSON.parse(localStorage.getItem(PMKEY) || "{}") || {};
+  } catch (e) {
+  }
+  let padRaw = null, CAL = null;
+  const padId = (g) => g && g.id ? String(g.id) : "bridge";
+  const CSTEPS = [
+    ["b", 0, "A", "Nút dưới – Nhảy, Chọn"],
+    ["b", 1, "B", "Nút phải – Ăn, Quay lại"],
+    ["b", 2, "X", "Nút trái – Đặt khối"],
+    ["b", 3, "Y", "Nút trên – Hộp đồ"],
+    ["b", 4, "LB", "Vai trái – Đồ trước"],
+    ["b", 5, "RB", "Vai phải – Đồ sau"],
+    ["b", 6, "LT", "Cò trái – Đặt khối"],
+    ["b", 7, "RT", "Cò phải – Phá khối"],
+    ["b", 8, "Select / Back", "Bản đồ"],
+    ["b", 9, "Start", "Menu"],
+    ["b", 12, "Mũi tên ▲", "Phóng to"],
+    ["b", 13, "Mũi tên ▼", "Thu nhỏ"],
+    ["b", 14, "Mũi tên ◀", "Hoàn tác"],
+    ["b", 15, "Mũi tên ▶", "Đổi góc nhìn"],
+    ["a", 0, "Cần TRÁI → sang phải", "Đi trái, phải"],
+    ["a", 1, "Cần TRÁI ↓ kéo xuống", "Đi tới, lùi"],
+    ["a", 2, "Cần PHẢI → sang phải", "Xoay người"],
+    ["a", 3, "Cần PHẢI ↓ kéo xuống", "Nhìn lên, xuống"]
+  ];
+  let padStT = 0;
   const dz = (v) => Math.abs(v) < 0.18 ? 0 : (v - Math.sign(v) * 0.18) / 0.82;
-  window.addEventListener("gamepadconnected", () => {
+  window.addEventListener("gamepadconnected", (ev) => {
     pad.on = true;
     document.body.classList.add("padon");
     if (!SET.chosen && !SET.tv) {
@@ -4395,7 +4665,8 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
       applyTV2();
       syncSetUI2();
     }
-    toast2("Đã kết nối tay cầm");
+    const gp = ev && ev.gamepad;
+    toast2(gp && gp.mapping !== "standard" && !PADMAP[padId(gp)] ? "Đã kết nối tay cầm. Nếu nút bấm bị sai, vào Menu › Cài đặt › Tay cầm" : "Đã kết nối tay cầm");
   });
   window.addEventListener("gamepaddisconnected", () => {
     pad.on = false;
@@ -4792,7 +5063,7 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   let statSaveT = 0;
   const banEl = document.getElementById("ban"), banQ = [];
   let banOn = false;
-  const PANELS = ["gate", "rest", "nd", "toy", "book", "lvl", "wx", "help", "settings", "menu"];
+  const PANELS = ["gate", "rest", "nd", "padset", "toy", "book", "lvl", "wx", "help", "settings", "menu"];
   let wasPlaying = false;
   const topPanel = () => {
     for (const id of PANELS) {
@@ -4802,6 +5073,33 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     return null;
   };
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closePanel2(b.dataset.close)));
+  document.getElementById("bPadSet").addEventListener("click", openPadSet2);
+  document.getElementById("bPadGo").addEventListener("click", () => {
+    if (CAL) {
+      CAL = null;
+      calShow2();
+    } else calStart2();
+  });
+  document.getElementById("bPadSkip").addEventListener("click", () => {
+    if (CAL) calNext2(null);
+  });
+  document.getElementById("bPadClr").addEventListener("click", () => {
+    CAL = null;
+    const g = padRaw;
+    if (g) {
+      delete PADMAP[padId(g)];
+      try {
+        localStorage.setItem(PMKEY, JSON.stringify(PADMAP));
+      } catch (e) {
+      }
+    }
+    calShow2();
+    padStatus2();
+    toast2("Đã dùng cách bấm mặc định");
+  });
+  document.querySelector('[data-close="padset"]').addEventListener("click", () => {
+    CAL = null;
+  });
   document.getElementById("toyGrid").addEventListener("click", (e) => {
     const b = e.target.closest(".toyb");
     if (!b) return;
@@ -5135,14 +5433,15 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   const regrow = [];
   let flowerT = 10;
   const stormC = new THREE.Color("#4a5260");
-  const WX = { cur: "sun", rain: 0, stormF: 0, wind: 0, flash: 0, t: 120, lt: 6, tor: null, torF: 0, liftMsg: 0 };
+  const WX = { cur: "sun", rain: 0, stormF: 0, wind: 0, flash: 0, t: 150, lt: 6, tor: null, torF: 0, liftMsg: 0, flood: 0, floodY: 0, fBase: 8, fTop: 34 };
   const WXI = {
-    auto: ["Tự động", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#5aa33a" stroke-width="2"/><circle cx="12.5" cy="12.5" r="4.5" fill="#ffd54a"/><path d="M10 23 H23 A4 4 0 0 0 22 15 A5.5 5.5 0 0 0 12 17 A3 3 0 0 0 10 23Z" fill="#cfe3f5" stroke="#7aa0c8" stroke-width="1.4"/><path d="M14 20.5 L16 15.5 L18 20.5 M14.8 18.8 H17.2" stroke="#3c6b2a" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>'],
     sun: ["Nắng", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#f2b200" stroke-width="2"/><circle cx="16" cy="16" r="5.5" fill="#ffd54a" stroke="#f2b200" stroke-width="1.2"/><path d="M16 5.5V8.5M16 23.5V26.5M5.5 16H8.5M23.5 16H26.5M8.6 8.6l2.1 2.1M21.3 21.3l2.1 2.1M23.4 8.6l-2.1 2.1M10.7 21.3l-2.1 2.1" stroke="#f2b200" stroke-width="2" stroke-linecap="round"/></svg>'],
     rain: ["Mưa", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#3fa0d9" stroke-width="2"/><path d="M9 19 H23 A4 4 0 0 0 22.5 11 A6 6 0 0 0 11.5 12.5 A3.3 3.3 0 0 0 9 19Z" fill="#cfe3f5" stroke="#7aa0c8" stroke-width="1.4"/><path d="M11 22 l-1 3M16 22 l-1 3M21 22 l-1 3" stroke="#3fa0d9" stroke-width="2" stroke-linecap="round"/></svg>'],
     storm: ["Bão", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#6a5acd" stroke-width="2"/><path d="M8.5 18 H23.5 A4 4 0 0 0 23 10 A6 6 0 0 0 12 11.5 A3.3 3.3 0 0 0 8.5 18Z" fill="#8a94a6" stroke="#5a6478" stroke-width="1.4"/><path d="M17 17.5 L13.5 23 H16.5 L14.5 28 L20 21 H17 L19 17.5Z" fill="#ffd54a" stroke="#e0a020" stroke-width="1" stroke-linejoin="round"/><path d="M9.5 21 l-1 2.5M22.5 21 l-1 2.5" stroke="#3fa0d9" stroke-width="1.8" stroke-linecap="round"/></svg>'],
-    tornado: ["Lốc", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#7a8794" stroke-width="2"/><path d="M7.5 8.5 H24.5 M9.5 12.5 H22 M11.5 16.5 H20 M13 20.5 H18.5 M14.5 24.5 H17" stroke="#7a8794" stroke-width="2.4" stroke-linecap="round"/><path d="M22 6 q4 1 2 4M7 12 q-2 3 1 4" stroke="#6fbf4a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>']
+    wind: ["Gió", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#4fb3a0" stroke-width="2"/><path d="M6 12 H19 A3 3 0 1 0 16 9 M6 17 H24 A3.2 3.2 0 1 1 21 20.5 M6 22 H14" stroke="#4fb3a0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 9 q3 1 1.5 3.5" stroke="#6fbf4a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'],
+    flood: ["Lũ", '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff" stroke="#2f7fd0" stroke-width="2"/><path d="M10 15 L16 9.5 L22 15 V19 H10Z" fill="#e8a466" stroke="#a8652a" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.5 15.5 L16 8.5 L23.5 15.5" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 19.5 q2.6-2 5.2 0 t5.2 0 t5.2 0 t5.2 0 V25 H5.5Z" fill="#3fa0d9"/><path d="M5.5 23 q2.6-1.6 5.2 0 t5.2 0 t5.2 0 t5.2 0" stroke="#bfe3ff" stroke-width="1.3" fill="none"/></svg>']
   };
+  const WXC = ["sun", "rain", "wind", "storm", "flood"], WXD = { sun: 150, rain: 60, wind: 45, storm: 50, flood: 60 };
   document.getElementById("bWx").addEventListener("click", () => {
     renderWx2();
     openPanel2("wx");
@@ -5150,17 +5449,6 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
   document.getElementById("bWx2").addEventListener("click", () => {
     renderWx2();
     openPanel2("wx");
-  });
-  document.getElementById("wxGrid").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-w]");
-    if (!b) return;
-    SET.weather = b.dataset.w;
-    saveSet2();
-    sfx2("click");
-    if (SET.weather !== "auto") setWeather2(SET.weather);
-    else if (MODE !== "adv") setWeather2("sun");
-    renderWx2();
-    closePanel2("wx");
   });
   const sunDisk = (() => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 16773808, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, opacity: 0 }));
@@ -5173,7 +5461,19 @@ box-shadow:0 6px 0 rgba(70,48,24,.25),0 18px 40px rgba(0,0,0,.25);pointer-events
     return s;
   })();
   const sdir = new THREE.Vector3();
-  let thunderQ = [];
+  let thunderQ = [], wxUiT = 0;
+  const floodMesh = (() => {
+    const g = new THREE.PlaneGeometry(W + 80, D + 80, 40, 40);
+    g.rotateX(-Math.PI / 2);
+    const m = new THREE.MeshLambertMaterial({ color: 4167640, transparent: true, opacity: 0.78, depthWrite: false, side: THREE.DoubleSide });
+    const me = new THREE.Mesh(g, m);
+    me.position.set(W / 2, 0, D / 2);
+    me.renderOrder = 3;
+    me.visible = false;
+    me.userData.base = Float32Array.from(g.attributes.position.array);
+    scene.add(me);
+    return me;
+  })();
   let voiceVi = null, sayEl = null, sayT = 0;
   if (window.speechSynthesis) {
     pickVoice2();
